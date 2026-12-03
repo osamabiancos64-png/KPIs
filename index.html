@@ -2024,7 +2024,7 @@
     }
 
     /* ==========================================================================
-       v30 — iOS / iPhone STANDALONE APP & TOUCH RESPONSIVE LAYER
+       v31 — iOS / iPhone PORTRAIT-FIRST STANDALONE APP LAYER
        (Zero impact on Desktop >= 901px or PPTX 1920x1080 capture!)
        ========================================================================== */
     .mobile-menu-btn,
@@ -2171,21 +2171,52 @@
         font-size: 13.5px !important;
       }
 
-      /* Main Content Area with Smooth Momentum Scrolling */
+      /* Main Content Area — Smooth Vertical Portrait Scrolling */
       .content-area {
-        padding: 12px 12px calc(74px + env(safe-area-inset-bottom, 0px)) 12px !important;
+        padding: 12px 10px calc(82px + env(safe-area-inset-bottom, 0px)) 10px !important;
         -webkit-overflow-scrolling: touch;
         gap: 14px !important;
       }
 
       .card {
-        padding: 14px 13px !important;
-        border-radius: 12px !important;
-        gap: 12px !important;
+        padding: 14px 12px !important;
+        border-radius: 13px !important;
+        gap: 13px !important;
       }
-      .card-title { font-size: 16.5px !important; }
-      .card-subtitle { font-size: 12px !important; }
+      .card-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+        padding-bottom: 12px !important;
+      }
+      .card-title { font-size: 17px !important; line-height: 1.25; }
+      .card-subtitle { font-size: 12px !important; line-height: 1.4; }
 
+      /* KPI Header Metric Pills (Actual / Target / Status) — Clean Portrait Wrap */
+      .kpi-header-metrics {
+        width: 100%;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 7px !important;
+      }
+      .kpi-hdr-pill {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 132px;
+        justify-content: space-between;
+        padding: 7px 10px !important;
+      }
+      .kpi-hdr-lbl { font-size: 10px !important; }
+      .kpi-hdr-pill.actual .kpi-hdr-val,
+      .kpi-hdr-pill.target .kpi-hdr-val {
+        font-size: 15px !important;
+      }
+      .kpi-header-metrics .status-badge {
+        width: 100%;
+        justify-content: center;
+        padding: 6px 10px !important;
+      }
+
+      /* Overview Grid — Clean Single Column Portrait Cards */
       .grid-overview {
         grid-template-columns: 1fr !important;
         gap: 12px !important;
@@ -2193,34 +2224,297 @@
       .overview-kpi-card {
         padding: 15px 16px !important;
       }
-
-      /* Responsive charts & grids on phone */
-      svg.kpi-svg-chart {
-        height: 255px !important;
+      .kpi-card-val {
+        font-size: 28px !important;
       }
+
+      /* ======================================================================
+         ZERO-OVERLAP PORTRAIT CHARTS
+         Give wide 12-month & Pareto SVGs full desktop width (900px) inside
+         a buttery-smooth horizontal scroll container so ZERO numbers overlap!
+         ====================================================================== */
       .chart-container {
-        padding: 10px 8px !important;
+        padding: 28px 8px 10px 8px !important;
         overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        position: relative;
+        height: auto !important;
+      }
+      .chart-container::before {
+        content: "↔ Swipe horizontally to view full chart";
+        position: sticky;
+        left: 6px;
+        top: 0;
+        display: inline-block;
+        margin-top: -20px;
+        margin-bottom: 6px;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--cyan-glow);
+        background: rgba(34, 211, 238, 0.12);
+        border: 1px solid rgba(34, 211, 238, 0.35);
+        padding: 2px 9px;
+        border-radius: 999px;
+        pointer-events: none;
+      }
+      body.light-mode .chart-container::before {
+        color: #0369a1;
+        background: #e0f2fe;
+        border-color: #7dd3fc;
+      }
+
+      /* Wide 12-month & Pareto SVGs: full 900px width -> zero text collision */
+      svg.kpi-svg-chart,
+      #svg-oee-daily-trend,
+      #svg-pareto-maint1,
+      #svg-pareto-maint2,
+      #svg-pareto-maint3 {
+        width: 900px !important;
+        min-width: 900px !important;
+        height: 335px !important;
+        display: block;
+      }
+
+      #svg-kpi2-dept {
+        width: 680px !important;
+        min-width: 680px !important;
+        height: 305px !important;
+        display: block;
+      }
+
+      #svg-oee-stoppage-pareto {
+        width: 680px !important;
+        min-width: 680px !important;
+        height: 305px !important;
+        display: block;
+      }
+
+      #svg-kpi8-quarterly {
+        width: 620px !important;
+        min-width: 620px !important;
+        height: 310px !important;
+        display: block;
+      }
+
+      /* Compact 2-bar charts fit directly in Portrait without scrolling */
+      .chart-container:has(> #svg-kpi8-yearly),
+      .chart-container:has(> #svg-oee-breakdown-bar) {
+        padding-top: 10px !important;
+        overflow-x: hidden !important;
+      }
+      .chart-container:has(> #svg-kpi8-yearly)::before,
+      .chart-container:has(> #svg-oee-breakdown-bar)::before {
+        display: none !important;
+      }
+      #svg-kpi8-yearly,
+      #svg-oee-breakdown-bar {
+        width: 100% !important;
+        min-width: 100% !important;
+        height: 295px !important;
+        display: block;
+      }
+
+      /* Tables: Sticky first column when swiping months in Portrait */
+      .table-responsive {
         -webkit-overflow-scrolling: touch;
       }
-      .chart-container svg {
-        min-width: 560px;
+      table.kpi-table th:first-child,
+      table.kpi-table td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        background: #0d1320;
+        box-shadow: 2px 0 6px rgba(0, 0, 0, 0.45);
+      }
+      body.light-mode table.kpi-table td:first-child {
+        background: #f8fafd;
+        box-shadow: 2px 0 6px rgba(15, 23, 42, 0.08);
+      }
+      body.light-mode table.kpi-table th:first-child {
+        background: #16325c !important;
       }
 
-      /* Stack multi-column inline grids on mobile */
+      /* Stack multi-column inline grids cleanly on Portrait */
       #page-kpi8 .card > div[style*="grid-template-columns"],
       #oee-subtab-1 > div[style*="grid-template-columns: 1fr 1fr"],
       #oee-subtab-1 > div[style*="grid-template-columns: 1.35fr 1fr"] {
         grid-template-columns: 1fr !important;
       }
-      .oee-metric-val { font-size: 19px !important; }
-      .oee-shift-metrics { grid-template-columns: repeat(2, 1fr) !important; }
 
-      .sim-inputs-grid {
-        grid-template-columns: repeat(3, 1fr) !important;
+      /* ======================================================================
+         STRICT ZERO-OVERFLOW CONTAINMENT FOR ALL PAGES & OEE (PORTRAIT FIX)
+         Prevents any Flex/Grid child from pushing page width past 100vw!
+         ====================================================================== */
+      .app-body,
+      .content-area,
+      .page-view,
+      .card,
+      .oee-subtab-view,
+      #oee-subtab-1,
+      #oee-subtab-1 > *,
+      #oee-subtab-1 .card,
+      #oee-subtab-1 .card > *,
+      #oee-subtab-1 > div[style*="grid-template-columns"] > *,
+      .oee-shifts-grid,
+      .oee-shift-card,
+      .chart-container,
+      .table-responsive,
+      .days-ribbon {
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
+      .page-view,
+      .card,
+      .oee-subtab-view,
+      #oee-subtab-1,
+      #oee-subtab-1 > *,
+      .chart-container,
+      .table-responsive,
+      .days-ribbon {
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      .content-area {
+        overflow-x: hidden !important;
       }
 
-      /* Bottom Tab Bar for Quick iPhone Thumb Navigation */
+      /* OEE Control Bar: Clean stacked label-over-select 2x2 grid (Zero Overflow) */
+      #oee-subtab-1 > div:first-child {
+        padding: 10px !important;
+        gap: 10px !important;
+      }
+      #oee-subtab-1 > div:first-child > div:first-child {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        gap: 8px !important;
+      }
+      #oee-subtab-1 > div:first-child > div:first-child .ctrl-group {
+        width: 100% !important;
+        min-width: 0 !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 4px !important;
+        padding: 6px 8px !important;
+      }
+      #oee-subtab-1 > div:first-child > div:first-child select {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        font-size: 14px !important;
+        padding: 5px 6px !important;
+      }
+      #oee-subtab-1 > div:first-child > div:last-child {
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+      }
+      #oee-subtab-1 > div:first-child > div:last-child button {
+        width: 100% !important;
+        min-width: 0 !important;
+        justify-content: center;
+        text-align: center;
+        font-size: 11px !important;
+        padding: 8px 6px !important;
+        white-space: normal !important;
+        line-height: 1.25;
+      }
+      #oee-subtab-1 > div:first-child > div:last-child button:first-child {
+        grid-column: 1 / -1;
+      }
+
+      /* OEE Days Ribbon Header: Wrap cleanly so badge never overflows */
+      #oee-subtab-1 > div:nth-child(2) > div:first-child {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+      }
+
+      /* OEE Dual KPI Cards (Selected Day & MTD): 2x2 instead of cramped 4-column */
+      #oee-subtab-1 div[style*="repeat(4, 1fr)"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      #oee-subtab-1 .card > div:first-child {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+      }
+      .oee-metric-card {
+        padding: 10px 6px !important;
+        min-width: 0 !important;
+      }
+      .oee-metric-title { font-size: 10px !important; }
+      .oee-metric-val { font-size: 19px !important; }
+      .oee-metric-sub { font-size: 10px !important; word-break: break-word; }
+
+      /* OEE Daily Trend Legend & Range Selector: Wrap cleanly inside card */
+      #oee-subtab-1 .card > div:first-child > div {
+        flex-wrap: wrap !important;
+        max-width: 100% !important;
+        gap: 6px 10px !important;
+      }
+      #oee-trend-range {
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 13px !important;
+      }
+      .chart-unit-badge {
+        font-size: 10px !important;
+        padding: 2px 8px !important;
+        max-width: 100%;
+      }
+
+      /* OEE Shift Summary Cards: 2x2 metrics inside */
+      .oee-shift-head {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+      }
+      .oee-shift-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+      }
+
+      /* OEE Data Entry & Saved Models Bar: Clean full-width wrapping */
+      #oee-new-model-name,
+      #oee-new-model-time {
+        flex: 1 1 130px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        font-size: 14px !important;
+      }
+      #table-oee-day-entry th:first-child,
+      #table-oee-day-entry td:first-child {
+        position: static !important;
+        box-shadow: none !important;
+      }
+
+      /* Sub-tabs: Full-width stacked tap-friendly buttons */
+      .sub-tabs-header {
+        flex-direction: column !important;
+        gap: 7px !important;
+      }
+      .sub-tab-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 12px !important;
+      }
+
+      /* Simulation Panels & Maint Add-Order Forms */
+      .sim-inputs-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+      }
+      .maint-subtab-view .sim-panel input {
+        width: 100% !important;
+        min-width: 100% !important;
+      }
+      .maint-subtab-view .sim-panel button {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Scrollable Bottom Tab Bar — All 12 KPIs in Exact Original Order */
       .mobile-bottom-bar {
         display: flex !important;
         position: fixed;
@@ -2228,43 +2522,77 @@
         right: 0;
         bottom: 0;
         z-index: 900;
-        background: rgba(6, 10, 18, 0.94);
+        background: rgba(6, 10, 18, 0.96);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
         border-top: 1px solid var(--border-subtle);
-        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)) 6px;
-        justify-content: space-around;
+        padding: 6px 8px calc(7px + env(safe-area-inset-bottom, 0px)) 8px;
+        justify-content: flex-start;
         align-items: center;
-        gap: 4px;
+        gap: 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
       }
+      .mobile-bottom-bar::-webkit-scrollbar { display: none; }
       body.light-mode .mobile-bottom-bar {
-        background: rgba(255, 255, 255, 0.95);
+        background: rgba(255, 255, 255, 0.97);
         border-top: 1px solid #cbd5e1;
       }
       .mob-tab-btn {
-        flex: 1;
+        flex: 0 0 auto;
+        min-width: 68px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 2px;
-        padding: 5px 4px !important;
-        border: none !important;
-        background: transparent !important;
+        gap: 3px;
+        padding: 5px 8px !important;
+        border: 1px solid transparent !important;
+        background: rgba(255, 255, 255, 0.03) !important;
         box-shadow: none !important;
         color: var(--text-dim) !important;
-        font-size: 10.5px !important;
+        font-size: 10px !important;
         font-weight: 700 !important;
-        border-radius: 8px !important;
+        border-radius: 9px !important;
+        white-space: nowrap !important;
       }
-      .mob-tab-btn .mob-ico { font-size: 16px; line-height: 1.1; }
+      body.light-mode .mob-tab-btn {
+        background: #f1f5f9 !important;
+        color: #475569 !important;
+      }
+      .mob-tab-btn .mob-pill {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 800;
+        padding: 1px 7px;
+        border-radius: 5px;
+        background: rgba(148, 163, 184, 0.14);
+        color: var(--gold-actual);
+        line-height: 1.35;
+      }
+      body.light-mode .mob-tab-btn .mob-pill {
+        background: #e2e8f0;
+        color: #92400e;
+      }
       .mob-tab-btn.active {
-        color: var(--cyan-glow) !important;
-        background: rgba(34, 211, 238, 0.12) !important;
+        color: #ffffff !important;
+        background: rgba(34, 211, 238, 0.16) !important;
+        border-color: rgba(34, 211, 238, 0.5) !important;
+      }
+      .mob-tab-btn.active .mob-pill {
+        background: var(--cyan-glow);
+        color: #001018;
       }
       body.light-mode .mob-tab-btn.active {
-        color: #0066cc !important;
+        color: #004c99 !important;
         background: #e0f2fe !important;
+        border-color: #0284c7 !important;
+      }
+      body.light-mode .mob-tab-btn.active .mob-pill {
+        background: #0066cc;
+        color: #ffffff;
       }
 
       /* Subtle one-time iOS Add to Home Screen helper banner */
@@ -3109,22 +3437,43 @@
     </main>
   </div>
 
-  <!-- iPhone Quick Bottom Navigation Bar -->
-  <nav class="mobile-bottom-bar" aria-label="Quick Navigation">
+  <!-- iPhone Scrollable Bottom Navigation Bar (All KPIs in Exact Original Order) -->
+  <nav class="mobile-bottom-bar" id="mobile-bottom-bar" aria-label="KPI Navigation">
     <button type="button" class="mob-tab-btn active" data-mob-tab="overview" onclick="switchTab('overview')">
-      <span class="mob-ico">📊</span><span>Overview</span>
-    </button>
-    <button type="button" class="mob-tab-btn" data-mob-tab="kpi11" onclick="switchTab('kpi11')">
-      <span class="mob-ico">⚙️</span><span>OEE</span>
+      <span class="mob-pill">OV</span><span>Overview</span>
     </button>
     <button type="button" class="mob-tab-btn" data-mob-tab="kpi1" onclick="switchTab('kpi1')">
-      <span class="mob-ico">📈</span><span>Plan %</span>
+      <span class="mob-pill">01</span><span>Plan %</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-tab="kpi2" onclick="switchTab('kpi2')">
+      <span class="mob-pill">02</span><span>Man-Day</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-tab="kpi3" onclick="switchTab('kpi3')">
+      <span class="mob-pill">03</span><span>Mat. Var</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-tab="kpi4" onclick="switchTab('kpi4')">
+      <span class="mob-pill">04</span><span>Defect PPM</span>
     </button>
     <button type="button" class="mob-tab-btn" data-mob-tab="kpi5" onclick="switchTab('kpi5')">
-      <span class="mob-ico">🔧</span><span>Maint.</span>
+      <span class="mob-pill">05</span><span>Maint.</span>
     </button>
-    <button type="button" class="mob-tab-btn" data-mob-tab="more" onclick="toggleMobileSidebar()">
-      <span class="mob-ico">☰</span><span>All KPIs</span>
+    <button type="button" class="mob-tab-btn" data-mob-tab="kpi6" onclick="switchTab('kpi6')">
+      <span class="mob-pill">06</span><span>Gas</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-tab="kpi7" onclick="switchTab('kpi7')">
+      <span class="mob-pill">07</span><span>Electricity</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-tab="kpi8" onclick="switchTab('kpi8')">
+      <span class="mob-pill">08</span><span>Injuries</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-tab="kpi9" onclick="switchTab('kpi9')">
+      <span class="mob-pill">09</span><span>Fin. Return</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-tab="kpi10" onclick="switchTab('kpi10')">
+      <span class="mob-pill">10</span><span>TPM</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-tab="kpi11" onclick="switchTab('kpi11')">
+      <span class="mob-pill">11</span><span>OEE</span>
     </button>
   </nav>
 
@@ -5841,7 +6190,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (targetPage) targetPage.classList.add("active");
 
       document.querySelectorAll(".mob-tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-mob-tab") === pageId);
+        const isAct = btn.getAttribute("data-mob-tab") === pageId;
+        btn.classList.toggle("active", isAct);
+        if (isAct && typeof btn.scrollIntoView === "function") {
+          try { btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (e) {}
+        }
       });
       toggleMobileSidebar(false);
       const contentEl = document.querySelector(".content-area");
@@ -5866,6 +6219,22 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
 
     function initIOSAppExperience() {
+      // Re-render active tab cleanly on Portrait <-> Landscape rotation or window resize
+      if (!window.__elarabyResizeBound) {
+        window.__elarabyResizeBound = true;
+        let _rTimer = null;
+        const _onViewportChange = () => {
+          clearTimeout(_rTimer);
+          _rTimer = setTimeout(() => {
+            if (typeof currentActiveTabId !== "undefined" && typeof renderActiveTab === "function") {
+              renderActiveTab(currentActiveTabId || "overview");
+            }
+          }, 180);
+        };
+        window.addEventListener("resize", _onViewportChange);
+        window.addEventListener("orientationchange", _onViewportChange);
+      }
+
       // Show subtle Add-to-Home-Screen hint on iPhone Safari when not yet installed as standalone app
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
       const isStandalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
